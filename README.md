@@ -1,13 +1,17 @@
-# WAYDK Notes
 
-Одностраничный блокнот с лёгким шифрованием. Данные хранятся только в `localStorage` браузера.
+## What languages I am currently learning
+- Python
+- Javascript
+>  And I also want to start learning GO afterwards
 
-**Сайт:** https://waydk.github.io/waydk/ (или user page, см. настройки репозитория)
+---
 
-## Использование
+## WAYDK Notes
 
-1. Введите пароль внизу и нажмите **unlock**
-2. Пишите заголовок и текст, **B** — жирный, **IMG** — фото с телефона, Ctrl+V — вставка картинки
+Одностраничный блокнот с лёгким шифрованием: https://waydk.github.io/waydk/
+
+1. Пароль внизу → **unlock**
+2. Заголовок, текст, **B** — жирный, **IMG** / Ctrl+V — фото
 3. **lock** — снова зашифровать
 
-Пароль не сохраняется на сервере — только у вас в голове.
+Данные только в `localStorage` браузера.
