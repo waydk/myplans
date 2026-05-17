@@ -1,0 +1,469 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #c0c0c0;
+  --bg-dark: #808080;
+  --fg: #000;
+  --fg-dim: #404040;
+  --panel: #dfdfdf;
+  --border-light: #fff;
+  --border-dark: #404040;
+  --accent: #000;
+  --danger: #333;
+  --font: "IBM Plex Mono", "Courier New", Courier, monospace;
+  --shadow-out: inset -1px -1px 0 var(--border-dark), inset 1px 1px 0 var(--border-light);
+  --shadow-in: inset 1px 1px 0 var(--border-dark), inset -1px -1px 0 var(--border-light);
+}
+
+html {
+  font-size: 15px;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--fg);
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 5.5rem;
+}
+
+.scanlines {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  opacity: 0.04;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    #000 2px,
+    #000 3px
+  );
+}
+
+/* header */
+.top-bar {
+  text-align: center;
+  padding: 1rem 0.75rem 0.5rem;
+  border-bottom: 2px solid var(--fg);
+  background: var(--panel);
+  box-shadow: var(--shadow-out);
+}
+
+.logo-block {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.logo-block h1 {
+  margin: 0;
+  font-size: clamp(1.1rem, 4vw, 1.6rem);
+  letter-spacing: 0.15em;
+  font-weight: 600;
+}
+
+.logo-blink {
+  animation: blink 1.2s step-end infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.tagline {
+  margin: 0.35rem 0 0.6rem;
+  font-size: 0.72rem;
+  color: var(--fg-dim);
+  letter-spacing: 0.05em;
+}
+
+.status-row {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.status-pill {
+  font-size: 0.68rem;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fg);
+  background: var(--bg);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.status-pill.locked { background: #000; color: #fff; }
+.status-pill.unlocked { background: #fff; }
+.status-pill.dim { color: var(--fg-dim); border-color: var(--fg-dim); }
+
+/* layout */
+.layout {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(140px, 220px) 1fr;
+  gap: 0;
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0.75rem;
+  gap: 0.75rem;
+}
+
+@media (max-width: 640px) {
+  .layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+}
+
+.panel {
+  background: var(--panel);
+  border: 2px solid var(--fg);
+  box-shadow: 4px 4px 0 #000;
+  display: flex;
+  flex-direction: column;
+  min-height: 280px;
+}
+
+.panel-title {
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  padding: 0.35rem 0.5rem;
+  border-bottom: 2px solid var(--fg);
+  background: var(--bg-dark);
+  color: #fff;
+}
+
+/* sidebar */
+.sidebar {
+  max-height: calc(100dvh - 12rem);
+}
+
+.notes-list {
+  list-style: none;
+  margin: 0;
+  padding: 0.35rem;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.notes-list li {
+  margin-bottom: 0.25rem;
+}
+
+.notes-list button {
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  font-size: 0.78rem;
+  padding: 0.4rem 0.45rem;
+  border: 1px solid var(--fg);
+  background: var(--bg);
+  cursor: pointer;
+  color: var(--fg);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.notes-list button:hover {
+  background: #fff;
+}
+
+.notes-list button.active {
+  background: #000;
+  color: #fff;
+  box-shadow: var(--shadow-in);
+}
+
+.sidebar-actions {
+  display: flex;
+  gap: 0.35rem;
+  padding: 0.4rem;
+  border-top: 1px solid var(--fg-dim);
+}
+
+.sidebar-actions .btn {
+  flex: 1;
+  font-size: 0.7rem;
+  padding: 0.35rem;
+}
+
+/* editor */
+.editor-panel {
+  min-height: 360px;
+}
+
+.locked-view {
+  flex: 1;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.cipher-preview {
+  flex: 1;
+  margin: 0;
+  padding: 0.6rem;
+  background: #000;
+  color: #0f0;
+  font-size: 0.72rem;
+  line-height: 1.35;
+  overflow: auto;
+  border: 2px inset var(--bg-dark);
+  word-break: break-all;
+  white-space: pre-wrap;
+  font-family: var(--font);
+  max-height: 50vh;
+}
+
+.hint {
+  margin: 0.6rem 0 0;
+  font-size: 0.75rem;
+  color: var(--fg-dim);
+  text-align: center;
+}
+
+.editor-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem;
+  min-height: 0;
+}
+
+.editor-wrap.hidden {
+  display: none !important;
+}
+
+.note-title {
+  font-family: inherit;
+  font-size: 1.15rem;
+  font-weight: 600;
+  padding: 0.45rem 0.5rem;
+  border: 2px solid var(--fg);
+  background: #fff;
+  margin-bottom: 0.4rem;
+  width: 100%;
+}
+
+.note-title:focus {
+  outline: 2px dotted #000;
+  outline-offset: 1px;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0.35rem;
+  background: var(--bg);
+  border: 2px solid var(--fg);
+  margin-bottom: 0.4rem;
+}
+
+.tool-btn {
+  font-family: inherit;
+  font-size: 0.75rem;
+  min-width: 2rem;
+  padding: 0.25rem 0.45rem;
+  border: 1px solid var(--fg);
+  background: var(--panel);
+  cursor: pointer;
+  box-shadow: var(--shadow-out);
+}
+
+.tool-btn:active {
+  box-shadow: var(--shadow-in);
+}
+
+.file-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.toolbar-sep {
+  color: var(--fg-dim);
+  margin: 0 0.15rem;
+}
+
+.toolbar-hint {
+  font-size: 0.62rem;
+  color: var(--fg-dim);
+  margin-left: auto;
+}
+
+@media (max-width: 480px) {
+  .toolbar-hint { display: none; }
+}
+
+.editor {
+  flex: 1;
+  min-height: 200px;
+  max-height: calc(100dvh - 18rem);
+  overflow-y: auto;
+  padding: 0.6rem;
+  border: 2px inset var(--bg-dark);
+  background: #fff;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.editor:empty::before {
+  content: attr(data-placeholder);
+  color: #888;
+  pointer-events: none;
+}
+
+.editor:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px #000;
+}
+
+.editor b,
+.editor strong {
+  font-weight: 600;
+}
+
+.editor img {
+  max-width: 100%;
+  height: auto;
+  border: 2px solid #000;
+  margin: 0.5rem 0;
+  display: block;
+}
+
+.save-hint {
+  margin: 0.35rem 0 0;
+  font-size: 0.65rem;
+  color: var(--fg-dim);
+}
+
+/* buttons */
+.btn {
+  font-family: inherit;
+  font-size: 0.78rem;
+  padding: 0.4rem 0.7rem;
+  border: 2px solid var(--fg);
+  background: var(--panel);
+  cursor: pointer;
+  color: var(--fg);
+  box-shadow: 2px 2px 0 #000;
+  text-transform: lowercase;
+}
+
+.btn:hover:not(:disabled) {
+  background: #fff;
+}
+
+.btn:active:not(:disabled) {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 #000;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: #000;
+  color: #fff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #222;
+  color: #fff;
+}
+
+.btn-danger {
+  border-color: var(--danger);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* password bar */
+.password-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--panel);
+  border-top: 3px double var(--fg);
+  padding: 0.55rem 0.75rem 0.45rem;
+  z-index: 100;
+  box-shadow: 0 -3px 8px rgba(0, 0, 0, 0.15);
+}
+
+.password-form {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.password-form label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.password-form input[type="password"] {
+  flex: 1;
+  min-width: 120px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  padding: 0.4rem 0.5rem;
+  border: 2px inset var(--bg-dark);
+  background: #fff;
+}
+
+.password-form input:focus {
+  outline: 2px solid #000;
+}
+
+.footer-note {
+  margin: 0.3rem auto 0;
+  max-width: 1100px;
+  font-size: 0.62rem;
+  color: var(--fg-dim);
+  text-align: center;
+}
+
+/* toast */
+.toast {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  background: #000;
+  color: #fff;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.75rem;
+  border: 2px solid #fff;
+  z-index: 10000;
+  max-width: 280px;
+  animation: slideIn 0.2s ease;
+}
+
+@keyframes slideIn {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}

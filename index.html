@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#c0c0c0">
+  <title>WAYDK // encrypted notes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <header class="top-bar">
+    <div class="logo-block">
+      <span class="logo-blink">*</span>
+      <h1>WAYDK NOTES</h1>
+      <span class="logo-blink">*</span>
+    </div>
+    <p class="tagline">~ personal encrypted notebook ~ since 1996 ~</p>
+    <div class="status-row">
+      <span id="lockStatus" class="status-pill locked">LOCKED</span>
+      <span class="status-pill dim" id="noteCount">0 notes</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="panel sidebar">
+      <div class="panel-title">[ INDEX ]</div>
+      <ul id="notesList" class="notes-list" role="listbox" aria-label="Список заметок"></ul>
+      <div class="sidebar-actions">
+        <button type="button" id="btnNew" class="btn" disabled>+ new note</button>
+        <button type="button" id="btnDelete" class="btn btn-danger" disabled>delete</button>
+      </div>
+    </aside>
+
+    <section class="panel editor-panel">
+      <div class="panel-title">[ EDITOR ]</div>
+
+      <div id="lockedView" class="locked-view">
+        <pre id="cipherPreview" class="cipher-preview"></pre>
+        <p class="hint">введите пароль внизу, чтобы читать и редактировать</p>
+      </div>
+
+      <div id="editorWrap" class="editor-wrap hidden" aria-hidden="true">
+        <input type="text" id="noteTitle" class="note-title" placeholder="заголовок..." maxlength="200" autocomplete="off">
+
+        <div class="toolbar" role="toolbar" aria-label="Форматирование">
+          <button type="button" class="tool-btn" data-cmd="bold" title="Жирный"><b>B</b></button>
+          <button type="button" class="tool-btn" data-cmd="plain" title="Обычный текст">T</button>
+          <span class="toolbar-sep">|</span>
+          <label class="tool-btn file-label" title="Фото с телефона">
+            IMG
+            <input type="file" id="imgInput" accept="image/*" capture="environment" hidden>
+          </label>
+          <span class="toolbar-hint">ctrl+v — вставить картинку</span>
+        </div>
+
+        <div id="editor" class="editor" contenteditable="true" spellcheck="true" data-placeholder="текст заметки..."></div>
+
+        <p class="save-hint" id="saveHint">автосохранение при изменении</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="password-bar">
+    <form id="unlockForm" class="password-form" autocomplete="off">
+      <label for="password">PASSWORD:</label>
+      <input type="password" id="password" placeholder="••••••••" autocomplete="off" enterkeyhint="go">
+      <button type="submit" id="btnUnlock" class="btn btn-primary">unlock</button>
+      <button type="button" id="btnLock" class="btn hidden">lock</button>
+    </form>
+    <p class="footer-note">шифр: перестановка букв по ключу · данные только в этом браузере</p>
+  </footer>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <script src="crypto.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
