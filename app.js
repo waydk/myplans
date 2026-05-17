@@ -1,5 +1,5 @@
 (function () {
-  const STORAGE_KEY = "waydk_notes_v1";
+  const STORAGE_KEY = "myplans_notes_v1";
   const MAX_IMG_W = 1200;
   const MAX_IMG_QUALITY = 0.82;
 
@@ -85,7 +85,7 @@
   function unpackNote(cipher) {
     if (!cipher) return { title: "", body: "" };
     try {
-      const json = WaydkCrypto.decrypt(cipher, state.password);
+      const json = MyplansCrypto.decrypt(cipher, state.password);
       const data = JSON.parse(json);
       return { title: data.t || "", body: data.b || "" };
     } catch {
@@ -98,7 +98,7 @@
     if (!note || !state.unlocked) return;
     const title = els.noteTitle.value.trim();
     const body = els.editor.innerHTML;
-    note.titleCipher = WaydkCrypto.encrypt(
+    note.titleCipher = MyplansCrypto.encrypt(
       JSON.stringify({ t: title, b: body }),
       state.password
     );
@@ -123,7 +123,7 @@
       return;
     }
     const blob = note.titleCipher || note.bodyCipher || "(пусто)";
-    els.cipherPreview.textContent = WaydkCrypto.preview(blob, 1200);
+    els.cipherPreview.textContent = MyplansCrypto.preview(blob, 1200);
   }
 
   function setUnlocked(on) {
@@ -217,7 +217,7 @@
     const n = {
       id: uid(),
       titleCipher: state.password
-        ? WaydkCrypto.encrypt(JSON.stringify({ t: "", b: "" }), state.password)
+        ? MyplansCrypto.encrypt(JSON.stringify({ t: "", b: "" }), state.password)
         : "",
       bodyCipher: "",
       updated: Date.now(),

@@ -6,9 +6,9 @@
 
 ---
 
-## WAYDK Notes
+## MYPLANS
 
-Одностраничный блокнот с лёгким шифрованием: https://waydk.github.io/waydk/
+Одностраничный блокнот с лёгким шифрованием: https://waydk.github.io/myplans/
 
 1. Пароль внизу → **unlock**
 2. Заголовок, текст, **B** — жирный, **IMG** / Ctrl+V — фото

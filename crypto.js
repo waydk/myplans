@@ -79,5 +79,5 @@
     return slice + ((cipher || "").length > (maxLen || 800) ? "…" : "");
   }
 
-  global.WaydkCrypto = { encrypt, decrypt, preview };
+  global.MyplansCrypto = { encrypt, decrypt, preview };
 })(typeof window !== "undefined" ? window : globalThis);
