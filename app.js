@@ -83,8 +83,9 @@
   }
 
   function unpackNote(cipher) {
+    if (!cipher) return { title: "", body: "" };
     try {
-      const json = WaydkCrypto.decrypt(cipher || "", state.password);
+      const json = WaydkCrypto.decrypt(cipher, state.password);
       const data = JSON.parse(json);
       return { title: data.t || "", body: data.b || "" };
     } catch {
