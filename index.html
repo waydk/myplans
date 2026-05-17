@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <meta name="theme-color" content="#c0c0c0">
-  <title>MYPLANS // encrypted notes</title>
+  <title>MYPLANS // encrypt</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -13,115 +13,76 @@
 <body>
   <div class="scanlines" aria-hidden="true"></div>
 
-  <div id="authScreen" class="auth-screen">
-    <div class="auth-panel panel">
-      <div class="panel-title">[ PROFILE ]</div>
-      <p class="auth-lead">войди — заметки синхронизируются между телефоном и ноутбуком</p>
-
-      <div id="authNoCloud" class="auth-warning hidden">
-        облако не подключено. добавь ключи в <code>config.js</code> (см. SETUP.md)
-      </div>
-
-      <div class="auth-tabs" role="tablist">
-        <button type="button" class="auth-tab active" data-tab="login" role="tab">вход</button>
-        <button type="button" class="auth-tab" data-tab="register" role="tab">регистрация</button>
-      </div>
-
-      <form id="loginForm" class="auth-form" autocomplete="on">
-        <label>email</label>
-        <input type="email" id="loginEmail" required autocomplete="username" placeholder="you@mail.com">
-        <label>пароль</label>
-        <input type="password" id="loginPass" required autocomplete="current-password" placeholder="••••••••">
-        <button type="submit" class="btn btn-primary btn-block">войти</button>
-      </form>
-
-      <form id="registerForm" class="auth-form hidden" autocomplete="on">
-        <label>email</label>
-        <input type="email" id="regEmail" required autocomplete="username" placeholder="you@mail.com">
-        <label>пароль</label>
-        <input type="password" id="regPass" required minlength="6" autocomplete="new-password" placeholder="мин. 6 символов">
-        <label>повтор пароля</label>
-        <input type="password" id="regPass2" required autocomplete="new-password" placeholder="••••••••">
-        <button type="submit" class="btn btn-primary btn-block">создать профиль</button>
-      </form>
-
-      <p class="auth-foot">пароль = ключ шифрования заметок. не теряй его.</p>
+  <header class="top-bar">
+    <div class="logo-block">
+      <span class="logo-blink">*</span>
+      <h1>MYPLANS</h1>
+      <span class="logo-blink">*</span>
     </div>
-  </div>
+    <p class="tagline">~ write · encrypt json · decrypt on another device ~</p>
+  </header>
 
-  <div id="appScreen" class="app-screen hidden">
-    <header class="top-bar">
-      <div class="logo-block">
-        <span class="logo-blink">*</span>
-        <h1>MYPLANS</h1>
-        <span class="logo-blink">*</span>
+  <main class="page">
+    <section class="panel">
+      <div class="panel-title">[ 1 · ЗАМЕТКА ]</div>
+
+      <input type="text" id="noteTitle" class="note-title" placeholder="заголовок..." maxlength="200" autocomplete="off">
+
+      <div class="toolbar" role="toolbar">
+        <button type="button" class="tool-btn" data-cmd="bold" title="Жирный"><b>B</b></button>
+        <button type="button" class="tool-btn" data-cmd="plain" title="Обычный">T</button>
+        <span class="toolbar-sep">|</span>
+        <label class="tool-btn file-label" title="Фото">
+          IMG
+          <input type="file" id="imgInput" accept="image/*" capture="environment" hidden>
+        </label>
       </div>
-      <p class="tagline">~ encrypted notebook · cloud sync ~</p>
-      <div class="status-row">
-        <span id="lockStatus" class="status-pill locked">LOCKED</span>
-        <span id="syncStatus" class="status-pill dim hidden">SYNC</span>
-        <span class="status-pill dim" id="noteCount">0 notes</span>
-        <span id="userEmail" class="status-pill dim user-pill"></span>
-        <button type="button" id="btnLogout" class="btn btn-sm">exit</button>
+
+      <div id="editor" class="editor" contenteditable="true" spellcheck="true" data-placeholder="текст заметки..."></div>
+
+      <div class="row-pass">
+        <label for="passEncrypt">пароль:</label>
+        <input type="password" id="passEncrypt" placeholder="••••••••" autocomplete="off">
       </div>
-    </header>
 
-    <main class="layout">
-      <aside class="panel sidebar">
-        <div class="panel-title">[ INDEX ]</div>
-        <ul id="notesList" class="notes-list" role="listbox" aria-label="Список заметок"></ul>
-        <div class="sidebar-actions">
-          <button type="button" id="btnNew" class="btn" disabled>+ new note</button>
-          <button type="button" id="btnDelete" class="btn btn-danger" disabled>delete</button>
-        </div>
-      </aside>
+      <div class="actions">
+        <button type="button" id="btnEncrypt" class="btn btn-primary">сохранить → json</button>
+      </div>
+    </section>
 
-      <section class="panel editor-panel">
-        <div class="panel-title">[ EDITOR ]</div>
+    <section class="panel">
+      <div class="panel-title">[ 2 · ЗАШИФРОВАННЫЙ JSON ]</div>
+      <p class="hint-block">скопируй или скачай файл — перенеси на другой девайс</p>
+      <textarea id="jsonOut" class="json-box" readonly placeholder="нажми «сохранить → json»…"></textarea>
+      <div class="actions">
+        <button type="button" id="btnCopy" class="btn" disabled>копировать</button>
+        <button type="button" id="btnDownload" class="btn btn-primary" disabled>скачать .json</button>
+      </div>
+    </section>
 
-        <div id="lockedView" class="locked-view">
-          <pre id="cipherPreview" class="cipher-preview"></pre>
-          <p class="hint">введите пароль внизу (тот же, что при входе)</p>
-        </div>
+    <hr class="divider">
 
-        <div id="editorWrap" class="editor-wrap hidden" aria-hidden="true">
-          <input type="text" id="noteTitle" class="note-title" placeholder="заголовок..." maxlength="200" autocomplete="off">
+    <section class="panel">
+      <div class="panel-title">[ 3 · РАСШИФРОВАТЬ ]</div>
+      <p class="hint-block">вставь json с телефона, введи тот же пароль</p>
+      <textarea id="jsonIn" class="json-box" placeholder='{"v":1,"encrypted":"..."}'></textarea>
+      <div class="row-pass">
+        <label for="passDecrypt">пароль:</label>
+        <input type="password" id="passDecrypt" placeholder="••••••••" autocomplete="off">
+      </div>
+      <div class="actions">
+        <button type="button" id="btnDecrypt" class="btn btn-primary">расшифровать → в редактор</button>
+      </div>
+    </section>
+  </main>
 
-          <div class="toolbar" role="toolbar" aria-label="Форматирование">
-            <button type="button" class="tool-btn" data-cmd="bold" title="Жирный"><b>B</b></button>
-            <button type="button" class="tool-btn" data-cmd="plain" title="Обычный текст">T</button>
-            <span class="toolbar-sep">|</span>
-            <label class="tool-btn file-label" title="Фото с телефона">
-              IMG
-              <input type="file" id="imgInput" accept="image/*" capture="environment" hidden>
-            </label>
-            <span class="toolbar-hint">ctrl+v — вставить картинку</span>
-          </div>
-
-          <div id="editor" class="editor" contenteditable="true" spellcheck="true" data-placeholder="текст заметки..."></div>
-
-          <p class="save-hint" id="saveHint">автосохранение при изменении</p>
-        </div>
-      </section>
-    </main>
-
-    <footer class="password-bar">
-      <form id="unlockForm" class="password-form" autocomplete="off">
-        <label for="password">PASSWORD:</label>
-        <input type="password" id="password" placeholder="••••••••" autocomplete="off" enterkeyhint="go">
-        <button type="submit" id="btnUnlock" class="btn btn-primary">unlock</button>
-        <button type="button" id="btnLock" class="btn hidden">lock</button>
-      </form>
-      <p class="footer-note">зашифровано на устройстве · синхронизация в облако после входа</p>
-    </footer>
-  </div>
+  <footer class="footer-note">
+    один пароль на всё · данные не уходят на сервер
+  </footer>
 
   <div id="toast" class="toast hidden" role="status"></div>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-  <script src="config.js"></script>
   <script src="crypto.js"></script>
-  <script src="auth.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
